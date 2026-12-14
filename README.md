@@ -27,7 +27,7 @@ I hold dual CDI College diplomas (IT / Computer Systems Technician and Cybersecu
 
 ## Credentials — stated plainly
 
-- **Education:** CDI College Cybersecurity Specialist Diploma (October 2025); CDI College IT / Computer Systems Technician Diploma; NPower Canada Junior Data Analyst Program (IBM Data Analytics via Coursera, from June 2026)
+- **Education:** CDI College Cybersecurity Specialist Diploma (October 2025); CDI College IT / Computer Systems Technician Diploma; NPower Canada Junior Data Analyst Program (IBM Data Analytics via Coursera, June–September 2026)
 - **Simulator credentials:** ServiceDesk Simulator First Line Support (Nov 13, 2026); SysDesks First Response (Nov 7, 2026) — ticket-practice credentials, not vendor certifications
 - **In progress:** exam vouchers held for CompTIA Security+, CySA+, PenTest+, and ITIL 4 Foundation; CompTIA A+ Core 2 in progress. None of these vendor certifications is completed yet.
 

@@ -14,7 +14,9 @@ Practice covered first-line support work: reading and triaging incoming tickets,
 ## SysDesks — First Response
 
 - **Earned:** November 7, 2026
-- **Credential:** First Response sub-certificate
+- **Credential:** First Response sub-certificate (resolve 5 tickets with a pass)
+- **Progress as of December 14, 2026:** 26 tickets closed, 22 zero-fault closes, 985 points, 11 of 50 rewards earned
+- **Verify:** https://sysdesks.com/verify/936ce8e1-bfdc-4f0d-89cc-f977a9eec0fe
 
 Additional simulator practice in first-response ticket handling: acknowledging and categorizing requests, gathering the right information from the user, and resolving or routing issues correctly.
 

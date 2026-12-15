@@ -10,6 +10,7 @@ I hold dual CDI College diplomas (IT / Computer Systems Technician and Cybersecu
 |---|---|
 | [Active Directory lab](labs/active-directory-lab.md) | Windows Server domain build on Proxmox/VirtualBox — DC1, `homelab.local`, OUs, users/groups, Group Policy, plus Entra ID, Intune, and Microsoft 365 administration practice |
 | [Wazuh SIEM](labs/wazuh-siem.md) | SIEM deployment — agent installation, log collection, alert triage, documented investigations |
+| [Brute-force detection](labs/brute-force-detection.md) | Wazuh SIEM — simulated failed network logons, rule 60122, multiple-logon-failure correlation, Threat Hunting investigation |
 | [pfSense network](labs/pfsense-network.md) | Firewall build — network segmentation, firewall rules, DNS and DHCP |
 | [Helpdesk practice](labs/helpdesk-practice.md) | Simulator ticket work — ServiceDesk Simulator First Line Support and SysDesks First Response credentials |
 

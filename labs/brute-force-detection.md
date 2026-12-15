@@ -24,6 +24,7 @@ Each attempt returned System error 1326 (user name or password incorrect).
 - Single failures: rule 60122, level 5, "Logon Failure - Unknown user or bad password"
 - Correlation alert: "Multiple Windows Logon Failures" after repeated failures in a short window
 
+![Threat Hunting dashboard - 11 authentication failures](threat-hunting-dashboard.jpg)
 ![Authentication failure events in Wazuh Threat Hunting](brute-force-events.jpg)
 
 ## Investigation (example event)

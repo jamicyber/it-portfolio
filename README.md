@@ -8,7 +8,7 @@ I hold dual CDI College diplomas (IT / Computer Systems Technician and Cybersecu
 
 | Project | What it covers |
 |---|---|
-| [Active Directory lab](labs/active-directory-lab.md) | Windows Server domain build on Proxmox/VirtualBox — DC1, `homelab.local`, OUs, users/groups, Group Policy, plus Entra ID, Intune, and Microsoft 365 administration practice |
+| [Active Directory & cybersecurity home lab](labs/active-directory-lab.md) | VirtualBox build (Dec 2026) — DC1 Windows Server 2022, `homelab.local`, OUs/users/groups, Lab-Policy GPO, Sales-PC client VM, Kali/Ubuntu/pfSense downloads, target architecture |
 | [Wazuh SIEM](labs/wazuh-siem.md) | SIEM deployment — agent installation, log collection, alert triage, documented investigations |
 | [Brute-force detection](labs/brute-force-detection.md) | Wazuh SIEM — simulated failed network logons, rule 60122, multiple-logon-failure correlation, Threat Hunting investigation |
 | [pfSense network](labs/pfsense-network.md) | Firewall build — network segmentation, firewall rules, DNS and DHCP |
@@ -28,7 +28,7 @@ I hold dual CDI College diplomas (IT / Computer Systems Technician and Cybersecu
 
 ## Credentials — stated plainly
 
-- **Education:** CDI College Cybersecurity Specialist Diploma (October 2025); CDI College IT / Computer Systems Technician Diploma; NPower Canada Junior Data Analyst Program (IBM Data Analytics via Coursera, June–September 2026)
+- **Education:** CDI College Cybersecurity Specialist Diploma (October 2025); CDI College IT / Computer Systems Technician Diploma; NPower Canada Junior Data Analyst Program (IBM Data Analytics via Coursera, attended June–September 2026, did not complete — stopped when I started at Apotex)
 - **Simulator credentials:** ServiceDesk Simulator First Line Support (Nov 13, 2026); SysDesks First Response (Nov 7, 2026) — ticket-practice credentials, not vendor certifications
 - **In progress:** exam vouchers held for CompTIA Security+, CySA+, PenTest+, and ITIL 4 Foundation; CompTIA A+ Core 2 in progress. None of these vendor certifications is completed yet.
 

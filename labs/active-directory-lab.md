@@ -63,4 +63,6 @@ RAM rule: host has 32 GB — run DC1 (8 GB) plus 2–3 client VMs at a time, not
 - VirtualBox VM sizing and troubleshooting (RAM/CPU upgrades, Host-only networking)
 - Honest lab documentation: verified stages only, passwords never recorded
 
+Full step-by-step build notes: [home-lab-build-notes.md](home-lab-build-notes.md)
+
 *Home-lab practice environment, built and documented by me — not a production network. Stages marked "planned" or "next" are not built yet.*

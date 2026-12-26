@@ -55,7 +55,7 @@ My lab topology: Internet cloud → OPNsense Next-Gen Firewall → Virtual L2 Sw
 Downloads: Ubuntu Server ISO done, Kali VirtualBox .7z done, pfSense/Netgate installer .img.gz done, Windows 11 ISO done. I build in this order, one VM at a time, screenshot each stage:
 1. Sales-PC (Windows 11 Pro VM, 4 GB RAM, 2 CPUs, 60 GB disk, Adapter 1 Host-only). Install Pro, set DNS to 192.168.56.10, join homelab.local, sign in as jsmith, test Lab-Policy.
 2. Clone/copy for Audit-PC and HR-PC (rename, rejoin domain each).
-3. Kali attacker VM: extract kali-linux-2026.3-virtualbox-amd64.7z with 7-Zip, VirtualBox → Machine → Add → .vbox file, Adapter Host-only, login kali/kali then change password.
+3. Kali attacker VM: extract kali-linux-2026.3-virtualbox-amd64.7z with 7-Zip, VirtualBox → Machine → Add → .vbox file, Adapter Host-only and sign in, then change the default password.
 4. Ubuntu Server VM (2-4 GB RAM, 2 CPUs, 40 GB, Host-only + NAT if updates needed): install from ubuntu-26.10-live-server-amd64.iso; later Docker for Email (mailcow) and Elastic Monitoring.
 5. pfSense firewall VM (2 GB RAM, 2 CPUs, 20 GB): extract netgate installer .img.gz, Adapter 1 NAT (WAN), Adapter 2 Host-only (LAN); or OPNsense dvd ISO per my topology — I decide one firewall only.
 6. Physical network: Dell (main) + HP laptop on charger + MacBook + printer on same home Wi-Fi/LAN; test ping between them, share printer.
@@ -65,10 +65,21 @@ Sales-PC VM created December 20, 2026, 23:21 EST (screenshots): Windows 11 Pro I
 
 I documented this build on my GitHub portfolio on December 20, 2026.
 
+## December 22–26, 2026 — clients joined
+- December 22, 2026: I verified DC1 from Server Manager (AD DS/DNS healthy), `ipconfig` showed Ethernet 2 at 192.168.56.10, and `nslookup homelab.local` resolved to 192.168.56.10.
+- December 25, 2026: Sales-PC would not boot to Setup at 2 CPUs (black screen). I raised it to 3 CPUs and it booted. Video memory maximum on this VM is 128 MB, so I left it there. I installed Windows 11 Pro, completed setup with a local account, installed VirtualBox Guest Additions from the Guest Additions CD, set DNS to 192.168.56.10, joined homelab.local, restarted, and verified sign-in as HOMELAB\jsmith.
+- December 25, 2026: I configured a Desktop Wallpaper setting in Lab-Policy, but I do **not** claim GPO enforcement from it — that wallpaper was already the default before the policy, so it proved nothing. I will retest with a visibly different setting.
+- December 25–26, 2026: I powered Sales-PC off, then created Audit-PC (6144 MB RAM, 3 CPUs, 80 GB, Host-only, unattended installation unticked) and installed Windows 11 Pro. I completed setup with a local account, installed Guest Additions (the reboot hung once; Machine → Reset recovered it), set DNS to 192.168.56.10, and joined homelab.local — "Welcome to the homelab.local domain."
+- December 26, 2026: Marry Johnson's first domain sign-in on Audit-PC failed because her password had never been reset. I reset it in Active Directory Users and Computers under the Staff OU with must-change-at-next-logon; she signed in as mjohnson@homelab.local, set a new password, and reached her desktop. Audit-PC is complete, and I powered it off before the next build. DC1 stays running.
+- December 26, 2026: I created HR-PC (6144 MB RAM, 3 CPUs, 80 GB, Adapter 1 Host-only) and Windows 11 Pro is installing. HR-PC is **not joined yet**. Next: finish setup, Guest Additions, DNS 192.168.56.10, join homelab.local, verify a domain sign-in.
+- My goal is a complete organisation-style environment: department PCs talking to each other through DC1, then Kali, Ubuntu Server, a firewall and my physical devices, with Wazuh monitoring/logging across the PCs so I can practise security analysis and attack hunting.
+
 ## Not yet done
-- Configure a Lab-Policy setting
-- Windows client VM join to homelab.local
-- Account unlock practice
-- screenshots for GitHub portfolio
+- Finish HR-PC and verify its domain join/sign-in
+- Kali attacker VM, Ubuntu Server VM, firewall VM (pfSense vs OPNsense still to decide)
+- Physical Dell / HP laptop / MacBook / printer connected and tested
+- One visibly different Lab-Policy setting, tested before/after (wallpaper test did not prove enforcement)
+- Account unlock practice with a locked account; Log On To restrictions; DHCP on DC1
+- Wazuh agents/logging on the department clients
 
 Passwords are not recorded in this file.

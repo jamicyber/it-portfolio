@@ -16,7 +16,7 @@ Core components:
 - **Router / switch** — connects LAN to internet, segments subnets
 - **Physical devices** — Dell (main host), HP laptop (on charger), MacBook, printer, connected together on the network
 
-## Built and verified so far (December 19–20, 2026)
+## Built and verified so far (December 19–26, 2026)
 
 ### Domain controller — DC1
 - VM: 8192 MB RAM, 4 CPUs, 61.97 GB disk (upgraded from 4096 MB / 2 CPUs after repeated hanging — shutdown, change settings, restart)
@@ -32,7 +32,7 @@ Core components:
 
 ### Group Policy
 - **Lab-Policy** GPO created, Enabled, linked at the homelab.local domain level
-- No policy setting configured yet — next step is one real, visible setting, then test on a joined client
+- December 25, 2026: I configured a Desktop Wallpaper setting in Lab-Policy. Enforcement is **not verified yet** — the wallpaper I used was already the default, so it did not prove the policy applied. My next GPO test will use a visibly different setting and a before/after check on a joined client.
 
 ### Downloads completed (December 20, 2026)
 - Windows 11 multi-edition ISO (Windows11_Client_x64_en-us_26300_9457.iso) — install **Pro** (Home cannot join a domain)
@@ -40,27 +40,31 @@ Core components:
 - Ubuntu Server ISO (ubuntu-26.10-live-server-amd64.iso)
 - pfSense/Netgate installer image (netgate-installer-26.10-BETA-amd64.img.gz)
 
-### First client VM created
-- **Sales-PC**: Windows 11 Pro, 4096 MB RAM, 2 CPUs, EFI, 80 GB VDI, Adapter 1 Host-only
-- Not installed yet — next session: install Windows 11 Pro, set DNS 192.168.56.10, join homelab.local, sign in as jsmith, test Lab-Policy
+### Department client VMs — Sales-PC and Audit-PC joined, HR-PC building
+- **Sales-PC** (joined December 25, 2026): Windows 11 Pro, 3 CPUs (2 CPUs gave a black screen — raising to 3 fixed it), about 6 GB RAM, 80 GB disk, Adapter 1 Host-only, video memory 128 MB. I installed Windows 11 Pro, installed VirtualBox Guest Additions, set DNS to 192.168.56.10, joined **homelab.local**, and verified sign-in as **HOMELAB\jsmith** (John Smith).
+- **Audit-PC** (joined December 26, 2026): Windows 11 Pro, 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only, unattended installation off so I could choose Pro. I completed setup with a local account, installed Guest Additions, set DNS to 192.168.56.10, joined **homelab.local**, and verified the Marry Johnson (**mjohnson@homelab.local**) desktop. When her first domain sign-in failed, I reset her password in Active Directory Users and Computers (Staff OU) with must-change-at-next-logon, and she signed in and set a new password.
+- **HR-PC** (building, December 26, 2026): created with 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only; Windows 11 Pro is installing. **Not domain-joined yet** — I will update this page after I verify the join and a domain sign-in.
+- I run DC1 plus one client VM at a time and power a finished client off before building the next one, so the host stays stable.
 
 ## Build order from here
-1. Install Sales-PC, join domain, test users + Lab-Policy
-2. Audit-PC and HR-PC clients (rename, rejoin domain each)
-3. Kali attacker VM (extract .7z, VirtualBox → Machine → Add, Host-only)
-4. Ubuntu Server VM; later Docker for Email (mailcow) and Elastic Monitoring
-5. Firewall VM (pfSense or OPNsense): WAN = NAT, LAN = Host-only; operations + IT subnets
-6. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests
-7. Verify DC1 with ipconfig/nslookup; configure Lab-Policy setting; account unlock + Log On To practice
+1. Finish HR-PC: install Windows 11 Pro, Guest Additions, DNS 192.168.56.10, join homelab.local, verify a domain sign-in
+2. Kali attacker VM (extract .7z, VirtualBox → Machine → Add, Host-only)
+3. Ubuntu Server VM; later Docker for Email (mailcow) and Elastic Monitoring
+4. Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
+5. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests
+6. AD practice: one visibly different Lab-Policy setting tested properly, account unlock with a locked account, Log On To restrictions, DHCP on DC1 (not installed yet)
+7. Connect the systems together and monitor them like a real organisation: Wazuh agents/logging on the clients, security analysis and attack hunting across the lab
 
-RAM rule: host has 32 GB — run DC1 (8 GB) plus 2–3 client VMs at a time, not everything at once.
+RAM rule: my host has 32 GB — I run DC1 plus one client VM at a time and shut a finished client down before the next build.
 
 ## Skills demonstrated
 - Windows Server installation and domain controller promotion
 - Active Directory design basics: OUs, users, security groups
 - Group Policy creation and domain-level linking
 - Static IP / DNS configuration for domain join
-- VirtualBox VM sizing and troubleshooting (RAM/CPU upgrades, Host-only networking)
+- VirtualBox VM sizing and troubleshooting (RAM/CPU upgrades, Host-only networking, Guest Additions)
+- Windows 11 Pro client builds, DNS configuration and domain join for two department PCs
+- Domain sign-in troubleshooting: password reset in ADUC with must-change-at-next-logon
 - Honest lab documentation: verified stages only, passwords never recorded
 
 Full step-by-step build notes: [home-lab-build-notes.md](home-lab-build-notes.md)

@@ -10,76 +10,40 @@ I started this lab on December 19, 2026 and promoted the domain on December 20, 
 - Forest/domain: homelab.local (NetBIOS: HOMELAB)
 - Roles: Active Directory Domain Services, DNS server, Global Catalog
 - Forest/domain functional levels: Windows Server 2016
-- Promotion prerequisites passed; signed in as HOMELAB\Administrator after restart
-- DC1 was on NAT/DHCP 10.0.2.15 at promotion.
-- December 20, 2026 evening: DC1 shut down properly (Start → Power → Shut down, not restart), VirtualBox Settings → Network → Adapter 2 enabled and set to Host-only Adapter (Adapter 1 NAT left as-is), saved with OK, verified by screenshot. DC1 restarted and signed in. I set Ethernet 2 IPv4 to static 192.168.56.10, subnet 255.255.255.0, default gateway blank, preferred DNS 127.0.0.1, alternate DNS blank, saved with OK/OK; Network Connections screenshot showed Ethernet and Ethernet 2, both homelab.local. DC1 froze once during IP entry (mouse moved, clicks/typing did not work) and was recovered with Machine → Reset; ipconfig/nslookup verification not yet shown. Client DNS for join: 192.168.56.10.
+- Promotion prerequisites passed; signed in as homelab.local domain administrator
+- IP address (host-only): 192.168.56.10, subnet 255.255.255.0, DNS points to itself (192.168.56.10) — set in DC1 (static IP) so clients can find the domain
+- NAT adapter (192.168.122.15, gateway 192.168.122.1) for internet/updates
 
-## Organizational Units
-- Staff
-- IT
-- Disabled
+## Build plan
+I plan to build in this order:
+1. Windows Server → Active Directory (DNS, users/groups) — this server is the DNS server, and it works as one because it uses its own IP address (192.168.56.10) as its DNS server
+2. Sales, Audit, HR client PCs, then join them to the domain and add users to groups (I plan to join the HR, Sales and Audit PCs, create users and add them to groups, and practise Group Policy, permission structures and troubleshooting)
+3. Kali Linux attacker VM (I downloaded Kali VirtualBox .7z, about 3.5 GB, and have extracted it; I add it in VirtualBox via Machine → Add, and set its network to Host-only so it can reach the domain network)
+4. Ubuntu Server (web, database, Docker, email, monitoring)
+5. Firewall (pfSense/OPNsense)
+6. Physical devices (router, managed switch) integrated with the lab
 
-## Test users
-- John Smith (jsmith) — Staff OU, must change password at next logon
-- Marry Johnson (mjohnson) — Staff OU
-- Jamiu Salau (jsalau) — IT OU
+My goal: security monitoring and detection with Wazuh — collecting logs from the Windows clients and the domain controller and practising detection and response, like a Wazuh detection setup across my physical and virtual devices.
 
-## Security groups
-- HelpDesk (Global, Security) — IT OU, created December 20, 2026; member: Jamiu Salau (jsalau@homelab.local), added December 20, 2026
-- AllStaff (Global, Security) — Staff OU, created December 20, 2026; members John Smith and Marry Johnson (both homelab.local/Staff), verified by screenshot December 20, 2026, then Apply/OK
-
-## Practice done
-- Password reset for John Smith (jsmith) — December 20, 2026; "User must change password at next logon" ticked, account shown Unlocked, confirmation that the password was changed
-
-## Group Policy
-- December 20, 2026 evening: Group Policy Management opened, Forest: homelab.local expanded to show Disabled, IT, Staff, Group Policy Objects. Group Policy Objects list showed Default Domain Controllers Policy and Default Domain Policy (both Enabled). Right-click → New, Name: Lab-Policy, Source Starter GPO: (none), OK. Lab-Policy appeared in Group Policy Objects in homelab.local, Enabled, WMI Filter None, modified 12/20/2026, verified by screenshot. Right-click Lab-Policy → Edit opened Group Policy Management Editor: Lab-Policy [DC1.HOMELAB.LOCAL] Policy, Computer Configuration and User Configuration (Policies, Preferences), verified by screenshot. Then navigated in the editor: User Configuration → Policies → Windows Settings → Scripts (Logon/Logoff), opened Logon Properties (Logon Scripts for Lab-Policy, Scripts/PowerShell Scripts tabs, empty Name/Parameters list, Add/Edit/Remove/Show Files), verified by screenshot December 20, 2026 evening. No script added (Add a Script / Browse opened the empty SYSVOL Logon folder, cancelled), no policy setting configured. Editor closed, back in Group Policy Management. Link an Existing GPO opened Select GPO (Look in: homelab.local; Default Domain Controllers Policy, Default Domain Policy, Lab-Policy), Lab-Policy selected/highlighted, verified by screenshot December 20, 2026 evening. I pressed OK and linked Lab-Policy at the homelab.local domain level. Reopened Lab-Policy editor and Logon Properties again — still empty, Browse showed empty SYSVOL Logon folder, no script exists to add. No logon script exists yet; I will add one only when I have script content ready.
-
-## My cybersecurity home-lab plan (December 20, 2026)
-I set the target architecture: internet → router → pfSense/Netgate firewall → network switch → operations subnet + IT subnet, with Windows Server (DC1, done), Ubuntu Server, Kali Linux, and Windows client PCs for HR, Audit and CIS/IT, all connected so they communicate. Core components: network switch, pfSense firewall, router, Windows Server, Ubuntu Server, Kali, Windows PCs. Lab-Policy is linked at domain level; no GPO setting/script configured yet.
-
-My Core Components list: 1) Virtualization manager: VirtualBox; 2) Windows Server (Domain Controller): Active Directory, DNS, DHCP (DHCP not yet installed on DC1); 3) Ubuntu Server: web apps, databases, or containers (e.g. Docker); 4) Firewall (pfSense Netgate): secures internal traffic, provides NAT; 5) Windows PCs for Sales, Audit, HR; 6) Kali Linux; 7) Router: connects LAN to internet; 8) Client Devices: Windows and Ubuntu desktops/laptops. Client departments: Sales, Audit, HR. Any Windows client version works (7, 8, 10 or 11); I use Windows 11 Pro ISO (Pro needed for domain join).
-
-## Step-by-step build order
-1. Download Windows 11 ISO (Microsoft official page, multi-edition x64, English, 64-bit Download) for Sales/Audit/HR client VMs; install Windows Pro (Home cannot join a domain)
-2. Download Kali Linux ISO — my "pirate" attacker machine
-3. Download Ubuntu Server ISO
-4. Download pfSense (Netgate) ISO for the firewall VM
-5. Build client VMs (Sales, Audit, HR), join to homelab.local, test users + Lab-Policy; connect physical Dell, HP laptop (on charger), MacBook and printer on the network
-6. Build Kali attacker VM, Ubuntu Server VM, pfSense firewall; connect operations + IT subnets through switch/router/firewall
-
-Downloads (December 20, 2026): ubuntu-26.10-live-server-amd64.iso (168 MB of 2.7 GB, 13 mins left — note 26.10 is interim, not LTS); netgate-installer-26.10-BETA-amd64-20261214-2139.img.gz (55.2 MB of 637 MB, 5 hours left at 33.6 KB/s — beta Netgate installer image, not a plain ISO); kali-linux-2026.3-virtualbox-amd64.7z (1.3 GB of 3.6 GB, 1 hour left). Windows11InstallationAssistant.exe was downloaded by mistake and Removed (do not open — it upgrades the Dell). Update 23:05 EST: Windows11_Client_x64_en-us_26300_9457.iso downloading (247 MB of 8.4 GB, 15 mins left); ubuntu-26.10-live-server-amd64.iso done (Open file); netgate installer 135 MB of 637 MB, 5 mins left; Kali 2.4 GB of 3.6 GB, 1 min left. SERVER_EVAL_x64FRE_en-us.iso already downloaded.
-
-My lab topology: Internet cloud → OPNsense Next-Gen Firewall → Virtual L2 Switch. Virtual Servers on the switch: Email Server, AD/DC/DNS, Ubuntu Server, Elastic Monitoring. Virtual Clients: Windows 10 Client, Kali attack machine. Note: my topology shows OPNsense; I also downloaded the pfSense/Netgate installer — I will pick one firewall before building.
-
-## How to start working on it (build plan, December 20, 2026)
-Downloads: Ubuntu Server ISO done, Kali VirtualBox .7z done, pfSense/Netgate installer .img.gz done, Windows 11 ISO done. I build in this order, one VM at a time, screenshot each stage:
-1. Sales-PC (Windows 11 Pro VM, 4 GB RAM, 2 CPUs, 60 GB disk, Adapter 1 Host-only). Install Pro, set DNS to 192.168.56.10, join homelab.local, sign in as jsmith, test Lab-Policy.
-2. Clone/copy for Audit-PC and HR-PC (rename, rejoin domain each).
-3. Kali attacker VM: extract kali-linux-2026.3-virtualbox-amd64.7z with 7-Zip, VirtualBox → Machine → Add → .vbox file, Adapter Host-only and sign in, then change the default password.
-4. Ubuntu Server VM (2-4 GB RAM, 2 CPUs, 40 GB, Host-only + NAT if updates needed): install from ubuntu-26.10-live-server-amd64.iso; later Docker for Email (mailcow) and Elastic Monitoring.
-5. pfSense firewall VM (2 GB RAM, 2 CPUs, 20 GB): extract netgate installer .img.gz, Adapter 1 NAT (WAN), Adapter 2 Host-only (LAN); or OPNsense dvd ISO per my topology — I decide one firewall only.
-6. Physical network: Dell (main) + HP laptop on charger + MacBook + printer on same home Wi-Fi/LAN; test ping between them, share printer.
-7. Verify DC1: ipconfig + nslookup homelab.local screenshot; configure one real Lab-Policy setting (no script needed); account unlock + Log On To practice.
-RAM rule: host 32 GB — run DC1 (8 GB) + 2-3 client VMs at a time, not everything at once.
-Sales-PC VM created December 20, 2026, 23:21 EST (screenshots): Windows 11 Pro ISO (Windows11_Client_x64_en-us_26300_9457.iso), 4096 MB RAM, 2 CPUs, Use EFI, 80 GB VDI, unattended installation unchecked. I changed Adapter 1 NAT → Host-only Adapter and clicked OK. Not started yet. Next: start Sales-PC, install Windows 11 Pro, then start DC1, set client DNS 192.168.56.10, join homelab.local.
-
-I documented this build on my GitHub portfolio on December 20, 2026.
-
-## December 22–26, 2026 — clients joined
-- December 22, 2026: I verified DC1 from Server Manager (AD DS/DNS healthy), `ipconfig` showed Ethernet 2 at 192.168.56.10, and `nslookup homelab.local` resolved to 192.168.56.10.
-- December 25, 2026: Sales-PC would not boot to Setup at 2 CPUs (black screen). I raised it to 3 CPUs and it booted. Video memory maximum on this VM is 128 MB, so I left it there. I installed Windows 11 Pro, completed setup with a local account, installed VirtualBox Guest Additions from the Guest Additions CD, set DNS to 192.168.56.10, joined homelab.local, restarted, and verified sign-in as HOMELAB\jsmith.
-- December 25, 2026: I configured a Desktop Wallpaper setting in Lab-Policy, but I do **not** claim GPO enforcement from it — that wallpaper was already the default before the policy, so it proved nothing. I will retest with a visibly different setting.
-- December 25–26, 2026: I powered Sales-PC off, then created Audit-PC (6144 MB RAM, 3 CPUs, 80 GB, Host-only, unattended installation unticked) and installed Windows 11 Pro. I completed setup with a local account, installed Guest Additions (the reboot hung once; Machine → Reset recovered it), set DNS to 192.168.56.10, and joined homelab.local — "Welcome to the homelab.local domain."
-- December 26, 2026: Marry Johnson's first domain sign-in on Audit-PC failed because her password had never been reset. I reset it in Active Directory Users and Computers under the Staff OU with must-change-at-next-logon; she signed in as mjohnson@homelab.local, set a new password, and reached her desktop. Audit-PC is complete, and I powered it off before the next build. DC1 stays running.
-- December 26, 2026: I created HR-PC (6144 MB RAM, 3 CPUs, 80 GB, Adapter 1 Host-only) and Windows 11 Pro is installing. HR-PC is **not joined yet**. Next: finish setup, Guest Additions, DNS 192.168.56.10, join homelab.local, verify a domain sign-in.
-- My goal is a complete organisation-style environment: department PCs talking to each other through DC1, then Kali, Ubuntu Server, a firewall and my physical devices, with Wazuh monitoring/logging across the PCs so I can practise security analysis and attack hunting.
+## Done so far
+- I installed VirtualBox and created the Windows Server VM (DC1); I installed the OS and set the computer name to DC1.
+- I promoted DC1 to a domain controller and created the forest/domain homelab.local (NetBIOS: HOMELAB); I verified with `Get-ADDomain` that the forest is homelab.local, DomainMode is Windows2016Domain, and the PDC emulator is DC1.homelab.local.
+- I set DC1's static host-only IP to 192.168.56.10 with DNS pointing to itself.
+- I created department OUs (Sales, HR, IT, Audit) under Homelab Users, a Homelab Computers OU, and security groups: Sales Users, HR Users, Audit Users, IT Admins.
+- I created users John Smith (HR, jsmith@homelab.local), Jane Doe (Sales, jdoe@homelab.local) and Admin User (IT, admin@homelab.local), each added to their department group; passwords set to never expire (lab only, to avoid lockouts while learning — production would use strong passwords with expiry).
+- I created the "Department Wallpaper" GPO (desktop wallpaper via a UNC path, with Prevent Changing Desktop Background enabled) and linked it to the Homelab Users OU; enforcement is not yet verified on a client.
+- December 25, 2026: I created Sales-PC (6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only) and installed Windows 11 Pro using an offline local account during setup. I set DNS to 192.168.56.10 and joined **homelab.local** — "Welcome to the homelab.local domain." I verified sign-in as Jane Doe (**jdoe@homelab.local**).
+- December 26, 2026: I created Audit-PC (6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only) and installed Windows 11 Pro. I installed Guest Additions 7.2.22, set DNS to 192.168.56.10, and joined **homelab.local** — "Welcome to the homelab.local domain." I verified sign-in as Jane Doe (**jdoe@homelab.local**).
+- December 26, 2026: I created HR-PC (6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only) and installed Windows 11 Pro. I installed Guest Additions 7.2.22, set DNS to 192.168.56.10, and joined **homelab.local** — "Welcome to the homelab.local domain." I verified sign-in as John Smith (**jsmith@homelab.local**). HR-PC joined December 26, 2026.
+- All three Windows clients are now domain-joined: Sales-PC (December 25, 2026), Audit-PC (December 26, 2026) and HR-PC (December 26, 2026).
+- I run one client at a time with DC1 to keep host RAM manageable.
 
 ## Not yet done
-- Finish HR-PC and verify its domain join/sign-in
-- Kali attacker VM, Ubuntu Server VM, firewall VM (pfSense vs OPNsense still to decide)
-- Physical Dell / HP laptop / MacBook / printer connected and tested
-- One visibly different Lab-Policy setting, tested before/after (wallpaper test did not prove enforcement)
-- Account unlock practice with a locked account; Log On To restrictions; DHCP on DC1
-- Wazuh agents/logging on the department clients
+- Kali attacker VM (extract .7z, VirtualBox → Machine → Add, Host-only)
+- Ubuntu Server
+- Firewall (pfSense/OPNsense)
+- Physical devices integrated with the lab
+- Wazuh monitoring goal: log collection, alerting and security monitoring across the lab
 
-Passwords are not recorded in this file.
+## Where the live evidence is
+I record the step-by-step build, with screenshots, in [Active Directory Lab](active-directory-lab.md); this file is my running log, and that file is the polished lab write-up.

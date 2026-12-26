@@ -14,59 +14,52 @@ Core components:
 - **Windows clients** — Sales, Audit, HR department PCs
 - **Kali Linux** — attacker machine for security testing
 - **Router / switch** — connects LAN to internet, segments subnets
-- **Physical devices** — Dell (main host), HP laptop (on charger), MacBook, printer, connected together on the network
 
-## Built and verified so far (December 19–26, 2026)
+## What I have built so far
 
-### Domain controller — DC1
-- VM: 8192 MB RAM, 4 CPUs, 61.97 GB disk (upgraded from 4096 MB / 2 CPUs after repeated hanging — shutdown, change settings, restart)
-- OS: Windows Server 2022 Standard Evaluation (Desktop Experience)
-- Promoted to first domain controller of new forest **homelab.local** (NetBIOS HOMELAB), DNS + Global Catalog, forest/domain functional levels Windows Server 2016
-- Network: Adapter 1 NAT + Adapter 2 Host-only; Ethernet 2 static IP 192.168.56.10/24, DNS 127.0.0.1 (client DNS for domain join: 192.168.56.10)
+### Domain controller — DC1 (December 23, 2026)
+- Windows Server installed in VirtualBox (6144 MB RAM, 2 CPUs, 60 GB disk); renamed to **DC1**; static IP **192.168.56.10**, DNS set to itself (192.168.56.10).
+- Adapter 1 Host-only (192.168.56.x lab network); Adapter 2 NAT for internet/updates.
+- Installed AD DS and DNS roles; promoted to domain controller; created new forest **homelab.local** (NetBIOS: HOMELAB).
+- Verified: `Get-ADDomain` shows Forest homelab.local, DomainMode Windows2016Domain, PDC DC1.homelab.local.
 
-### Active Directory structure
-- OUs: **Staff**, **IT**, **Disabled**
-- Test users: John Smith (jsmith, Staff), Marry Johnson (mjohnson, Staff), Jamiu Salau (jsalau, IT)
-- Security groups: **HelpDesk** (IT OU, member jsalau), **AllStaff** (Staff OU, members jsmith + mjohnson)
-- Practice done: password reset for John Smith, "must change password at next logon" ticked, account unlocked
+### AD structure (December 24, 2026)
+- OUs: **Homelab Users** (with department OUs Sales, HR, IT, Audit), **Homelab Computers**.
+- Security groups: **Sales Users**, **HR Users**, **Audit Users**, **IT Admins**.
+- Users created: **John Smith** (HR, jsmith@homelab.local), **Jane Doe** (Sales, jdoe@homelab.local), **Admin User** (IT, admin@homelab.local) — passwords set to never expire (lab only); each user added to their department group.
+- Note: I used simple lab passwords to avoid lockouts while learning — production would use strong passwords with expiry.
 
-### Group Policy
-- **Lab-Policy** GPO created, Enabled, linked at the homelab.local domain level
-- December 25, 2026: I configured a Desktop Wallpaper setting in Lab-Policy. Enforcement is **not verified yet** — the wallpaper I used was already the default, so it did not prove the policy applied. My next GPO test will use a visibly different setting and a before/after check on a joined client.
+### Group Policy (December 24, 2026)
+- Created and linked **"Department Wallpaper"** GPO to the Homelab Users OU.
+- Settings: Desktop Wallpaper (UNC path `\\DC1\Wallpapers\wallpaper.jpg`, style Fill) and Prevent Changing Desktop Background (Enabled).
+- Not yet verified as enforced on a client — the wallpaper file/share needs finishing and enforcement still has to be tested on a joined PC.
 
-### Downloads completed (December 20, 2026)
-- Windows 11 multi-edition ISO (Windows11_Client_x64_en-us_26300_9457.iso) — install **Pro** (Home cannot join a domain)
-- Kali Linux VirtualBox image (kali-linux-2026.3-virtualbox-amd64.7z)
-- Ubuntu Server ISO (ubuntu-26.10-live-server-amd64.iso)
-- pfSense/Netgate installer image (netgate-installer-26.10-BETA-amd64.img.gz)
+### Department client VMs — Sales-PC, Audit-PC and HR-PC joined
+- **Sales-PC** (joined December 25, 2026): Windows 11 Pro, 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only. I installed Windows 11 Pro (offline local account during setup), set DNS to 192.168.56.10, joined **homelab.local** ("Welcome to the homelab.local domain"), and verified sign-in as Jane Doe (**jdoe@homelab.local**).
+- **Audit-PC** (joined December 26, 2026): Windows 11 Pro, 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only. I installed Windows 11 Pro, installed Guest Additions 7.2.22, set DNS to 192.168.56.10, joined **homelab.local** ("Welcome to the homelab.local domain"), and verified sign-in as Jane Doe (**jdoe@homelab.local**).
+- **HR-PC** (joined December 26, 2026): Windows 11 Pro, 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only. I installed Windows 11 Pro, installed Guest Additions 7.2.22, set DNS to 192.168.56.10, joined **homelab.local** ("Welcome to the homelab.local domain"), and verified sign-in as John Smith (**jsmith@homelab.local**).
+- All three Windows clients are now domain-joined: Sales-PC (December 25, 2026), Audit-PC (December 26, 2026) and HR-PC (December 26, 2026).
+- I run one client at a time with DC1 to keep host RAM manageable.
 
-### Department client VMs — Sales-PC and Audit-PC joined, HR-PC building
-- **Sales-PC** (joined December 25, 2026): Windows 11 Pro, 3 CPUs (2 CPUs gave a black screen — raising to 3 fixed it), about 6 GB RAM, 80 GB disk, Adapter 1 Host-only, video memory 128 MB. I installed Windows 11 Pro, installed VirtualBox Guest Additions, set DNS to 192.168.56.10, joined **homelab.local**, and verified sign-in as **HOMELAB\jsmith** (John Smith).
-- **Audit-PC** (joined December 26, 2026): Windows 11 Pro, 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only, unattended installation off so I could choose Pro. I completed setup with a local account, installed Guest Additions, set DNS to 192.168.56.10, joined **homelab.local**, and verified the Marry Johnson (**mjohnson@homelab.local**) desktop. When her first domain sign-in failed, I reset her password in Active Directory Users and Computers (Staff OU) with must-change-at-next-logon, and she signed in and set a new password.
-- **HR-PC** (building, December 26, 2026): created with 6144 MB RAM, 3 CPUs, 80 GB disk, Adapter 1 Host-only; Windows 11 Pro is installing. **Not domain-joined yet** — I will update this page after I verify the join and a domain sign-in.
-- I run DC1 plus one client VM at a time and power a finished client off before building the next one, so the host stays stable.
+## Screenshots
 
-## Build order from here
-1. Finish HR-PC: install Windows 11 Pro, Guest Additions, DNS 192.168.56.10, join homelab.local, verify a domain sign-in
-2. Kali attacker VM (extract .7z, VirtualBox → Machine → Add, Host-only)
-3. Ubuntu Server VM; later Docker for Email (mailcow) and Elastic Monitoring
-4. Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
-5. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests
-6. AD practice: one visibly different Lab-Policy setting tested properly, account unlock with a locked account, Log On To restrictions, DHCP on DC1 (not installed yet)
-7. Connect the systems together and monitor them like a real organisation: Wazuh agents/logging on the clients, security analysis and attack hunting across the lab
+[Domain controller verified](screenshots/ad-dc-verified.png) · [AD structure — OUs, groups, users](screenshots/ad-structure.png) · [Group Policy — Department Wallpaper GPO](screenshots/gpo-wallpaper.png) · [Sales-PC domain join](screenshots/sales-pc-domain-join.png) · [Sales-PC domain sign-in](screenshots/sales-pc-sign-in.png)
 
-RAM rule: my host has 32 GB — I run DC1 plus one client VM at a time and shut a finished client down before the next build.
+Full build log with dates: [Home Lab Build Notes](home-lab-build-notes.md)
 
-## Skills demonstrated
-- Windows Server installation and domain controller promotion
-- Active Directory design basics: OUs, users, security groups
-- Group Policy creation and domain-level linking
-- Static IP / DNS configuration for domain join
-- VirtualBox VM sizing and troubleshooting (RAM/CPU upgrades, Host-only networking, Guest Additions)
-- Windows 11 Pro client builds, DNS configuration and domain join for two department PCs
-- Domain sign-in troubleshooting: password reset in ADUC with must-change-at-next-logon
-- Honest lab documentation: verified stages only, passwords never recorded
+## Build order / next steps
+1. Kali attacker VM (extract .7z, VirtualBox → Machine → Add, Host-only)
+2. Ubuntu Server (web, database, Docker, email, monitoring)
+3. Firewall (pfSense/OPNsense)
+4. Physical devices (router, managed switch) integrated with the lab
+5. AD practice: password policies, GPO testing, user/group management
+6. Monitoring goal: Wazuh (SIEM/XDR) for log collection, alerting and security monitoring across the lab
 
-Full step-by-step build notes: [home-lab-build-notes.md](home-lab-build-notes.md)
-
-*Home-lab practice environment, built and documented by me — not a production network. Stages marked "planned" or "next" are not built yet.*
+## Skills demonstrated so far
+- VirtualBox VM provisioning and host-only networking
+- Windows Server installation, static IP and DNS configuration
+- AD DS forest creation (homelab.local) and domain controller promotion
+- OU, security group and user administration
+- Group Policy creation and linking (enforcement testing pending)
+- Windows 11 Pro installation and domain join for three department PCs
+- Troubleshooting: working through the offline-account setup, DNS pointing to the DC, and verifying domain sign-in

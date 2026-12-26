@@ -49,12 +49,12 @@ Core components:
 
 ## Kali stage — December 26, 2026
 
-I extracted the Kali Linux 2026.3 VirtualBox image from its .7z archive and added it as a Debian 64-bit VM with 2048 MB RAM, 2 CPUs, 128 MB video memory and an 80.09 GB disk. For the first boot I kept Adapter 1 on NAT. I verified the Kali desktop from a screenshot and adjusted the display to fit full screen. I then ran `sudo apt update`, which completed and reported that 1487 packages can be upgraded. I confirmed the full upgrade, which is in progress (1401 upgrading, 77 installing, 2823 MB to download) — it has not finished yet.
+I extracted the Kali Linux 2026.3 VirtualBox image from its .7z archive and added it as a Debian 64-bit VM with 2048 MB RAM, 2 CPUs, 128 MB video memory and an 80.09 GB disk. For the first boot I kept Adapter 1 on NAT. I verified the Kali desktop from a screenshot and adjusted the display to fit full screen. I then ran `sudo apt update`, which completed and reported that 1487 packages can be upgraded. I confirmed the full upgrade, which finished on December 26, 2026, and the prompt returned (1401 upgrading, 77 installing, 2823 MB to download).
 
 Next, I will shut Kali down, raise its RAM to 4096 MB, and add Adapter 2 as Host-only while keeping Adapter 1 on NAT, then ping DC1 at 192.168.56.10. After that come the Ubuntu Server and firewall VMs, the physical setup, and Wazuh monitoring. This is authorized practice in my own lab for cybersecurity defence.
 
 ## Build order from here
-1. Finish updating Kali (added and booted December 26, 2026; see above), then connect it to the lab network (Adapter 2 Host-only, keeping Adapter 1 NAT)
+1. With Kali added and booted December 26, 2026 and its full upgrade finished (see above), connect it to the lab network (Adapter 2 Host-only, keeping Adapter 1 NAT)
 2. Ubuntu Server VM; later Docker for Email (mailcow) and Elastic Monitoring
 3. Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
 4. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests

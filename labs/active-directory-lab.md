@@ -16,7 +16,7 @@ Core components:
 - **Router / switch** — connects LAN to internet, segments subnets
 - **Physical devices** — Dell (main host), HP laptop (on charger), MacBook, printer, connected together on the network
 
-## Built and verified so far (December 19–26, 2026)
+## Built and verified so far (December 19–27, 2026)
 
 ### Domain controller — DC1
 - VM: 8192 MB RAM, 4 CPUs, 61.97 GB disk (upgraded from 4096 MB / 2 CPUs after repeated hanging — shutdown, change settings, restart)
@@ -59,13 +59,20 @@ December 26, 2026 (evening): I raised Kali RAM from 2048 MB to 4096 MB and added
 
 ## pfSense firewall stage - December 27, 2026
 
-- I installed pfSense 26.10 (RC) in VirtualBox (FreeBSD 64-bit, 2048 MB RAM, 2 CPUs, EFI off, 16 GB VDI) with the Netgate Installer v26.10-RC, using GPT/ZFS Stripe on ada0. WAN is em0 on NAT with DHCP 10.0.2.15/24. LAN is em1 on Host-only, static 192.168.56.2/24, with no LAN gateway, no IPv6 and the DHCP server disabled; I kept the HTTPS webConfigurator. I changed the admin password myself and assigned WAN em0 / LAN em1. I pinged DC1 at 192.168.56.10 from pfSense: 3 transmitted, 3 received, 0.0% packet loss, ttl=128. Web GUI login, firewall rules, NAT routing for clients and Wazuh monitoring of pfSense are not done yet. Next: physical devices, then Wazuh monitoring.
+- I installed pfSense 26.10 (RC) in VirtualBox (FreeBSD 64-bit, 2048 MB RAM, 2 CPUs, EFI off, 16 GB VDI) with the Netgate Installer v26.10-RC, using GPT/ZFS Stripe on ada0. WAN is em0 on NAT with DHCP 10.0.2.15/24. LAN is em1 on Host-only, static 192.168.56.2/24, with no LAN gateway, no IPv6 and the DHCP server disabled; I kept the HTTPS webConfigurator. I changed the admin password myself and assigned WAN em0 / LAN em1. I pinged DC1 at 192.168.56.10 from pfSense: 3 transmitted, 3 received, 0.0% packet loss, ttl=128. I then signed in to the web GUI at https://192.168.56.2/ (proceeding past the self-signed certificate warning for my own lab), completed the setup wizard with America/Toronto time, and verified the dashboard for pfSense 26.10-RC with WAN 10.0.2.15 and LAN 192.168.56.2/24 up. On WAN I kept no pass rule except Block bogon networks. On LAN I kept the defaults and added a logged Pass IPv4 ICMP rule from LAN subnets to LAN address, then applied changes successfully. From my Dell host, `ping 192.168.56.2` returned Sent 4, Received 4, Lost 0 (0% loss), TTL=64. I do not claim NAT routing for clients, DHCP service, or Wazuh monitoring of pfSense as done.
+
+## Physical devices stage - December 27, 2026
+
+- My Dell host is 10.0.0.68 on Wi-Fi (lab Host-only 192.168.56.1, gateway 10.0.0.1). My HP laptop is 10.0.0.107; I cleared its BIOS Administrator and Power-On passwords myself and verified it boots with no BIOS password prompt. After enabling File and Printer Sharing rules on the Dell (`Updated 32 rule(s). Ok.`), HP `ping 10.0.0.68` returned 4/4, 0% loss, TTL=128, average 3ms.
+- My MacBook Pro is 10.0.0.84 (`ipconfig getifaddr en0`); `ping -c 4 10.0.0.68` returned 4/4, 0.0% loss, ttl=128, average 31.353ms.
+- My HP printer first showed wireless Status OFF with an old SSID. I reconnected it with Wireless Setup Wizard to Naomi, the Wi-Fi network my PCs use, entering the passphrase myself. It showed Connection established on Naomi, Channel 1 (2.4 GHz), Status Ready, Wireless ON, IPv4 10.0.0.20. Dell `ping 10.0.0.20` returned 4/4, 0% loss, TTL=255, average 24ms.
+- Physical devices stage complete. Next: Wazuh monitoring across my PCs.
 
 ## Build order from here
 1. Kali connected to the lab network December 26, 2026 (evening): 4096 MB RAM, Adapter 2 Host-only with Adapter 1 NAT kept, ping to DC1 verified (see above); next I will shut Kali down
 2. Ubuntu Server VM installed December 26, 2026 (see above); later Docker for Email (mailcow) and Elastic Monitoring
-3. pfSense firewall VM installed December 27, 2026 (see above): WAN em0 = NAT, LAN em1 = Host-only; web GUI login, firewall rules and NAT routing for clients are not done yet.
-4. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests
+3. pfSense firewall VM installed December 27, 2026 (see above): WAN em0 = NAT, LAN em1 = Host-only; web GUI login and firewall rules done December 27, 2026; NAT routing for clients is not done yet. Next: Wazuh monitoring.
+4. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests done December 27, 2026 (see above). Next: Wazuh monitoring across my PCs.
 5. AD practice: one visibly different Lab-Policy setting tested properly, account unlock with a locked account, Log On To restrictions, DHCP on DC1 (not installed yet)
 6. Connect the systems together and monitor them like a real organisation: Wazuh agents/logging on the clients, security analysis and attack hunting across the lab
 

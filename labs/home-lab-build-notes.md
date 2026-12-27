@@ -85,7 +85,14 @@ I documented this build on my GitHub portfolio on December 20, 2026.
 - My Dell host is 10.0.0.68 on Wi-Fi (lab Host-only 192.168.56.1, gateway 10.0.0.1). My HP laptop is 10.0.0.107; I cleared its BIOS Administrator and Power-On passwords myself and verified it boots with no BIOS password prompt. After enabling File and Printer Sharing rules on the Dell (`Updated 32 rule(s). Ok.`), HP `ping 10.0.0.68` returned 4/4, 0% loss, TTL=128, average 3ms.
 - My MacBook Pro is 10.0.0.84 (`ipconfig getifaddr en0`); `ping -c 4 10.0.0.68` returned 4/4, 0.0% loss, ttl=128, average 31.353ms.
 - My HP printer first showed wireless Status OFF with an old SSID. I reconnected it with Wireless Setup Wizard to Naomi, the Wi-Fi network my PCs use, entering the passphrase myself. It showed Connection established on Naomi, Channel 1 (2.4 GHz), Status Ready, Wireless ON, IPv4 10.0.0.20. Dell `ping 10.0.0.20` returned 4/4, 0% loss, TTL=255, average 24ms.
-- Physical devices stage complete. Next: Wazuh monitoring across my PCs.
+- Physical devices stage complete. Next: DC1 ping 192.168.56.107, then DC1 agent enrollment.
+
+## Wazuh lab-network stage - December 27, 2026
+
+- I first reached my Wazuh 4.14.11 dashboard on its Bridged adapter at 10.0.0.235; Agents Summary showed 0 active / 1 disconnected. pfSense was powered off and DC1 stayed running.
+- I shut Wazuh down and moved Adapter 1 to my lab network: after briefly setting Internal Network by mistake, I corrected it to Host-only Adapter (VirtualBox Host-Only Ethernet Adapter, Virtual Cable Connected). After restart and console login, `ip -br a` showed eth0 UP 192.168.56.107/24.
+- I opened https://192.168.56.107 (http was refused), signed in to the dashboard, and verified API Connections: default, Cluster Disabled, Manager wazuh-server, Host https://127.0.0.1, Port 55000, Status Online, Version v4.14.11.
+- Next: ping 192.168.56.107 from DC1, then enroll the DC1 agent first. I do not claim DC1 agent enrollment or Wazuh monitoring of my lab PCs as done yet.
 
 ## Not yet done
 - NAT routing for clients and DHCP service on pfSense (pfSense installed December 27, 2026; see above)

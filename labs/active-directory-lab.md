@@ -57,10 +57,14 @@ December 26, 2026 (evening): I raised Kali RAM from 2048 MB to 4096 MB and added
 
 - I installed Ubuntu Server 26.10 in VirtualBox (4096 MB RAM, 2 CPUs, EFI, 40.37 GB VDI, Adapter 1 NAT + Adapter 2 Host-only) and completed the installation. My exact username is `ab_cyber`. I recovered access with a GRUB root-shell password reset, then verified normal login. `enp0s3` is 10.0.2.15 (NAT) and `enp0s8` is 192.168.56.106 (Host-only). I ran `ping -c 4 192.168.56.10` to DC1: 4 transmitted, 4 received, 0% loss, ttl=128. Next is the firewall VM; physical devices and Wazuh monitoring of Ubuntu remain goals only.
 
+## pfSense firewall stage - December 27, 2026
+
+- I installed pfSense 26.10 (RC) in VirtualBox (FreeBSD 64-bit, 2048 MB RAM, 2 CPUs, EFI off, 16 GB VDI) with the Netgate Installer v26.10-RC, using GPT/ZFS Stripe on ada0. WAN is em0 on NAT with DHCP 10.0.2.15/24. LAN is em1 on Host-only, static 192.168.56.2/24, with no LAN gateway, no IPv6 and the DHCP server disabled; I kept the HTTPS webConfigurator. I changed the admin password myself and assigned WAN em0 / LAN em1. I pinged DC1 at 192.168.56.10 from pfSense: 3 transmitted, 3 received, 0.0% packet loss, ttl=128. Web GUI login, firewall rules, NAT routing for clients and Wazuh monitoring of pfSense are not done yet. Next: physical devices, then Wazuh monitoring.
+
 ## Build order from here
 1. Kali connected to the lab network December 26, 2026 (evening): 4096 MB RAM, Adapter 2 Host-only with Adapter 1 NAT kept, ping to DC1 verified (see above); next I will shut Kali down
 2. Ubuntu Server VM installed December 26, 2026 (see above); later Docker for Email (mailcow) and Elastic Monitoring
-3. Next: Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
+3. pfSense firewall VM installed December 27, 2026 (see above): WAN em0 = NAT, LAN em1 = Host-only; web GUI login, firewall rules and NAT routing for clients are not done yet.
 4. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests
 5. AD practice: one visibly different Lab-Policy setting tested properly, account unlock with a locked account, Log On To restrictions, DHCP on DC1 (not installed yet)
 6. Connect the systems together and monitor them like a real organisation: Wazuh agents/logging on the clients, security analysis and attack hunting across the lab

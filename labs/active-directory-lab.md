@@ -12,7 +12,7 @@ Core components:
 - **Ubuntu Server** — web apps, databases, Docker containers (Email Server and Elastic Monitoring planned on top)
 - **Firewall** — pfSense (Netgate) or OPNsense, secures internal traffic, provides NAT
 - **Windows clients** — Sales, Audit, HR department PCs
-- **Kali Linux** — attacker VM I added and booted on December 26, 2026 for authorized security testing in my own lab (cybersecurity defence practice); not yet connected to the lab network
+- **Kali Linux** — attacker VM I added and booted on December 26, 2026 for authorized security testing in my own lab (cybersecurity defence practice); connected to DC1 on my Host-only lab network on December 26, 2026 (evening), with ping verified
 - **Router / switch** — connects LAN to internet, segments subnets
 - **Physical devices** — Dell (main host), HP laptop (on charger), MacBook, printer, connected together on the network
 
@@ -51,10 +51,10 @@ Core components:
 
 I extracted the Kali Linux 2026.3 VirtualBox image from its .7z archive and added it as a Debian 64-bit VM with 2048 MB RAM, 2 CPUs, 128 MB video memory and an 80.09 GB disk. For the first boot I kept Adapter 1 on NAT. I verified the Kali desktop from a screenshot and adjusted the display to fit full screen. I then ran `sudo apt update`, which completed and reported that 1487 packages can be upgraded. I confirmed the full upgrade, which finished on December 26, 2026, and the prompt returned (1401 upgrading, 77 installing, 2823 MB to download).
 
-Next, I will shut Kali down, raise its RAM to 4096 MB, and add Adapter 2 as Host-only while keeping Adapter 1 on NAT, then ping DC1 at 192.168.56.10. After that come the Ubuntu Server and firewall VMs, the physical setup, and Wazuh monitoring. This is authorized practice in my own lab for cybersecurity defence.
+December 26, 2026 (evening): I raised Kali RAM from 2048 MB to 4096 MB and added Adapter 2 as Host-only while keeping Adapter 1 NAT. I started Kali and ran ping -c 4 192.168.56.10: 4 packets transmitted, 4 received, 0% packet loss — Kali can reach DC1 on my Host-only lab network. Next I will shut Kali down, then build Ubuntu Server. After that come the firewall VM, the physical setup, and Wazuh monitoring. This is authorized practice in my own lab for cybersecurity defence.
 
 ## Build order from here
-1. With Kali added and booted December 26, 2026 and its full upgrade finished (see above), connect it to the lab network (Adapter 2 Host-only, keeping Adapter 1 NAT)
+1. Kali connected to the lab network December 26, 2026 (evening): 4096 MB RAM, Adapter 2 Host-only with Adapter 1 NAT kept, ping to DC1 verified (see above); next I will shut Kali down
 2. Ubuntu Server VM; later Docker for Email (mailcow) and Elastic Monitoring
 3. Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
 4. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests

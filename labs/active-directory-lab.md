@@ -51,12 +51,16 @@ Core components:
 
 I extracted the Kali Linux 2026.3 VirtualBox image from its .7z archive and added it as a Debian 64-bit VM with 2048 MB RAM, 2 CPUs, 128 MB video memory and an 80.09 GB disk. For the first boot I kept Adapter 1 on NAT. I verified the Kali desktop from a screenshot and adjusted the display to fit full screen. I then ran `sudo apt update`, which completed and reported that 1487 packages can be upgraded. I confirmed the full upgrade, which finished on December 26, 2026, and the prompt returned (1401 upgrading, 77 installing, 2823 MB to download).
 
-December 26, 2026 (evening): I raised Kali RAM from 2048 MB to 4096 MB and added Adapter 2 as Host-only while keeping Adapter 1 NAT. I started Kali and ran ping -c 4 192.168.56.10: 4 packets transmitted, 4 received, 0% packet loss — Kali can reach DC1 on my Host-only lab network. Next I will shut Kali down, then build Ubuntu Server. After that come the firewall VM, the physical setup, and Wazuh monitoring. This is authorized practice in my own lab for cybersecurity defence.
+December 26, 2026 (evening): I raised Kali RAM from 2048 MB to 4096 MB and added Adapter 2 as Host-only while keeping Adapter 1 NAT. I started Kali and ran ping -c 4 192.168.56.10: 4 packets transmitted, 4 received, 0% packet loss — Kali can reach DC1 on my Host-only lab network. I then built Ubuntu Server (see below). Next comes the firewall VM, the physical setup, and Wazuh monitoring. This is authorized practice in my own lab for cybersecurity defence.
+
+## Ubuntu Server stage - December 26, 2026
+
+- I installed Ubuntu Server 26.10 in VirtualBox (4096 MB RAM, 2 CPUs, EFI, 40.37 GB VDI, Adapter 1 NAT + Adapter 2 Host-only) and completed the installation. My exact username is `ab_cyber`. I recovered access with a GRUB root-shell password reset, then verified normal login. `enp0s3` is 10.0.2.15 (NAT) and `enp0s8` is 192.168.56.106 (Host-only). I ran `ping -c 4 192.168.56.10` to DC1: 4 transmitted, 4 received, 0% loss, ttl=128. Next is the firewall VM; physical devices and Wazuh monitoring of Ubuntu remain goals only.
 
 ## Build order from here
 1. Kali connected to the lab network December 26, 2026 (evening): 4096 MB RAM, Adapter 2 Host-only with Adapter 1 NAT kept, ping to DC1 verified (see above); next I will shut Kali down
-2. Ubuntu Server VM; later Docker for Email (mailcow) and Elastic Monitoring
-3. Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
+2. Ubuntu Server VM installed December 26, 2026 (see above); later Docker for Email (mailcow) and Elastic Monitoring
+3. Next: Firewall VM (pfSense or OPNsense — I will pick one): WAN = NAT, LAN = Host-only; operations + IT subnets
 4. Physical network: Dell + HP laptop + MacBook + printer, ping/share tests
 5. AD practice: one visibly different Lab-Policy setting tested properly, account unlock with a locked account, Log On To restrictions, DHCP on DC1 (not installed yet)
 6. Connect the systems together and monitor them like a real organisation: Wazuh agents/logging on the clients, security analysis and attack hunting across the lab

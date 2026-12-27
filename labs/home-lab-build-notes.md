@@ -78,8 +78,10 @@ I documented this build on my GitHub portfolio on December 20, 2026.
 
 - December 26, 2026 late evening: I installed Ubuntu Server 26.10 in VirtualBox (4096 MB RAM, 2 CPUs, EFI, 40.37 GB VDI, Adapter 1 NAT + Adapter 2 Host-only) and completed the installation. My exact username is `ab_cyber`. I recovered access with a GRUB root-shell password reset, then verified normal login. `enp0s3` is 10.0.2.15 (NAT) and `enp0s8` is 192.168.56.106 (Host-only). I ran `ping -c 4 192.168.56.10` to DC1: 4 transmitted, 4 received, 0% loss, ttl=128. Next is the firewall VM; physical devices and Wazuh monitoring of Ubuntu remain goals only.
 
+- December 27, 2026 early morning: I installed pfSense 26.10 (RC) in VirtualBox (FreeBSD 64-bit, 2048 MB RAM, 2 CPUs, EFI off, 16 GB VDI, ISO netgate-installer-26.10-RC-amd64-20261218-1846.iso). Netgate Installer v26.10-RC, install with latest updates, connectivity check passed, GPT/ZFS Stripe on ada0 16G; installation complete, ISO force-unmounted, rebooted into the installed system. WAN em0 is NAT/DHCP 10.0.2.15/24; LAN em1 is Host-only static 192.168.56.2/24, no LAN gateway, no IPv6, DHCP server disabled, HTTPS webConfigurator kept. I changed the admin password myself (not recorded). Ping from pfSense to DC1 192.168.56.10: 3 transmitted, 3 received, 0.0% packet loss, ttl=128. Web GUI login, firewall rules, NAT routing for clients, DHCP service and Wazuh monitoring are not done yet.
+
 ## Not yet done
-- Next: firewall VM (pfSense vs OPNsense still to decide)
+- pfSense web GUI login, firewall rules and NAT routing for clients (pfSense installed December 27, 2026; see above)
 - Physical Dell / HP laptop / MacBook / printer connected and tested
 - One visibly different Lab-Policy setting, tested before/after (wallpaper test did not prove enforcement)
 - Account unlock practice with a locked account; Log On To restrictions; DHCP on DC1

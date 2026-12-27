@@ -76,8 +76,10 @@ I documented this build on my GitHub portfolio on December 20, 2026.
 - December 26, 2026: I extracted the Kali Linux 2026.3 VirtualBox image from its .7z archive and added it as a Debian 64-bit VM with 2048 MB RAM, 2 CPUs, 128 MB video memory and an 80.09 GB disk. For the first boot I kept Adapter 1 on NAT. I verified the Kali desktop from a screenshot and adjusted the display to fit full screen. I then ran `sudo apt update`, which completed and reported that 1487 packages can be upgraded. I confirmed the full upgrade, which finished on December 26, 2026, and the prompt returned (1401 upgrading, 77 installing, 2823 MB to download). This is authorized practice in my own lab for cybersecurity defence. December 26, 2026 (evening): I raised Kali RAM from 2048 MB to 4096 MB and added Adapter 2 as Host-only while keeping Adapter 1 NAT. I started Kali and ran ping -c 4 192.168.56.10: 4 packets transmitted, 4 received, 0% packet loss — Kali can reach DC1 on my Host-only lab network. Next I will shut Kali down, then build Ubuntu Server.
 - My goal is a complete organisation-style environment: department PCs talking to each other through DC1, then Kali, Ubuntu Server, a firewall and my physical devices, with Wazuh monitoring/logging across the PCs so I can practise security analysis and attack hunting.
 
+- December 26, 2026 late evening: I installed Ubuntu Server 26.10 in VirtualBox (4096 MB RAM, 2 CPUs, EFI, 40.37 GB VDI, Adapter 1 NAT + Adapter 2 Host-only) and completed the installation. My exact username is `ab_cyber`. I recovered access with a GRUB root-shell password reset, then verified normal login. `enp0s3` is 10.0.2.15 (NAT) and `enp0s8` is 192.168.56.106 (Host-only). I ran `ping -c 4 192.168.56.10` to DC1: 4 transmitted, 4 received, 0% loss, ttl=128. Next is the firewall VM; physical devices and Wazuh monitoring of Ubuntu remain goals only.
+
 ## Not yet done
-- Shut Kali down, then build Ubuntu Server VM; firewall VM (pfSense vs OPNsense still to decide)
+- Next: firewall VM (pfSense vs OPNsense still to decide)
 - Physical Dell / HP laptop / MacBook / printer connected and tested
 - One visibly different Lab-Policy setting, tested before/after (wallpaper test did not prove enforcement)
 - Account unlock practice with a locked account; Log On To restrictions; DHCP on DC1

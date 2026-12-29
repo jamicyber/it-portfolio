@@ -98,3 +98,13 @@ RAM rule: my host has 32 GB — I run DC1 plus one client VM at a time and shut 
 Full step-by-step build notes: [home-lab-build-notes.md](home-lab-build-notes.md)
 
 *Home-lab practice environment, built and documented by me — not a production network. Stages marked "planned" or "next" are not built yet.*
+
+
+## December 28, 2026 (night) — DC1 and my main PC active in Wazuh
+
+- I enrolled DC1 (Windows Server 2022, homelab.local, 192.168.56.10) in Wazuh v4.14.11.
+- My first attempt failed with "Invalid group: Default" because ossec.conf had the group with a capital D. I fixed it to "default", restarted WazuhSvc, and DC1 went pending, then active (ID 002).
+- I reconnected abiola-pc (my main Dell, ID 001) by correcting its agent manager address from 10.0.0.234 to 192.168.56.107.
+- My dashboard now shows Agents (2), Active (2), Disconnected (0).
+- On DC1 I can now see about 360 events, vulnerability findings (122 Critical, 2,751 High, 1,015 Medium, 10 Low), a CIS Windows Server 2022 configuration assessment (99 passed, 260 failed, 27%), and MITRE ATT&CK activity (Defense Evasion 5, Initial Access 4, Persistence 4, Privilege Escalation 4).
+- Next: I will analyse the DC1 logs, then enrol Sales-PC, Audit-PC, HR-PC, Ubuntu and Kali one by one. Those systems are not yet monitored.

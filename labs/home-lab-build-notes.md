@@ -101,3 +101,6 @@ I documented this build on my GitHub portfolio on December 20, 2026.
 - Wazuh agents/logging on the department clients
 
 Passwords are not recorded in this file.
+
+
+- December 28, 2026 (night): I enrolled DC1 (Windows Server 2022, homelab.local, 192.168.56.10, ID 002) in Wazuh v4.14.11 after fixing "Invalid group: Default" to "default" in ossec.conf and restarting WazuhSvc; DC1 went pending, then active. I also reconnected abiola-pc (my main Dell, ID 001) by correcting its manager address from 10.0.0.234 to 192.168.56.107. My dashboard now shows Agents (2), Active (2), Disconnected (0). On DC1 I can see about 360 events, vulnerability findings (122 Critical, 2,751 High, 1,015 Medium, 10 Low), a CIS Windows Server 2022 assessment (99 passed, 260 failed, 27%), and MITRE ATT&CK activity (Defense Evasion 5, Initial Access 4, Persistence 4, Privilege Escalation 4). Next: I will analyse the DC1 logs, then enrol Sales-PC, Audit-PC, HR-PC, Ubuntu and Kali one by one; those systems are not yet monitored.

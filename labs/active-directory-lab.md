@@ -108,3 +108,11 @@ Full step-by-step build notes: [home-lab-build-notes.md](home-lab-build-notes.md
 - My dashboard now shows Agents (2), Active (2), Disconnected (0).
 - On DC1 I can now see about 360 events, vulnerability findings (122 Critical, 2,751 High, 1,015 Medium, 10 Low), a CIS Windows Server 2022 configuration assessment (99 passed, 260 failed, 27%), and MITRE ATT&CK activity (Defense Evasion 5, Initial Access 4, Persistence 4, Privilege Escalation 4).
 - Next: I will analyse the DC1 logs, then enrol Sales-PC, Audit-PC, HR-PC, Ubuntu and Kali one by one. Those systems are not yet monitored.
+
+
+## December 29, 2026 (night) — My MacBook Pro active in Wazuh
+
+- Tonight I gave my Wazuh VM a second network adapter — Bridged on Wi-Fi (10.0.0.78) alongside the lab Host-only network (192.168.56.107) — so my physical MacBook can reach the same manager as my lab VMs. Ping from the MacBook: 4/4, 0% loss.
+- I installed the Intel Wazuh agent 4.14.11 on macOS 12.7.6. It first failed because `ossec.conf` still had the placeholder `MANAGER_IP`. I fixed the manager address, restarted the agent, and all services came up running.
+- My dashboard now shows Agents (4), Active (2) — my main Dell and my MacBook Pro (ID 004). DC1 and Sales-PC show disconnected only because those VMs are off; they are enrolled and reconnect when powered on.
+- I now have Windows and macOS endpoints reporting to one SIEM. Next: Audit-PC, HR-PC, Ubuntu and Kali, one by one.

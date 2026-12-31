@@ -107,3 +107,11 @@ Passwords are not recorded in this file.
 
 - December 29, 2026 (night): I gave my Wazuh VM a second network adapter — Bridged on Wi-Fi (10.0.0.78) alongside the lab Host-only network (192.168.56.107) — so my physical MacBook can reach the same manager as my lab VMs. Ping from the MacBook: 4/4, 0% loss. I installed the Intel Wazuh agent 4.14.11 on macOS 12.7.6; it first failed because `ossec.conf` still had the placeholder `MANAGER_IP`. I fixed the manager address, restarted the agent, and all services came up running. My dashboard now shows Agents (4), Active (2) — my main Dell and my MacBook Pro (ID 004). DC1 and Sales-PC show disconnected only because those VMs are off; they are enrolled and reconnect when powered on. I now have Windows and macOS endpoints reporting to one SIEM. Next: Audit-PC, HR-PC, Ubuntu and Kali, one by one.
 - December 30, 2026 (12:01 a.m. EST): After all my Wazuh agents showed disconnected, I restarted my Wazuh VM and changed my MacBook agent's manager address back to 10.0.0.78. The dashboard recovered step by step — Active (2), then Active (3), then Active (4). Final dashboard verified: Agents (4), Active (4), Disconnected (0) — abiola-pc ID 001, DC1 ID 002, Sales-PC ID 003 and my MacBook ID 004, all group default, v4.14.11 (screenshot-verified). Next: Audit-PC, HR-PC, Ubuntu and Kali agents one by one — not claimed yet.
+
+## Wazuh Audit-PC stage — December 30–31, 2026
+
+- On December 30–31, 2026, I enrolled **Audit-PC** as Wazuh agent **ID 005**. I now have 5 agents enrolled, all on v4.14.11 in the default group: abiola-pc, DC1, Sales-PC, MacBook and Audit-PC.
+- I shut Audit-PC down and enabled Adapter 2 NAT.
+- My first attempt to start the Wazuh service failed with System error 1067. I verified the manager, agent and group in the configuration, and the service then started successfully.
+- On the dashboard at 12:01 a.m. EST on December 31, 2026, I verified Active (4) and Disconnected (1), with Audit-PC Active. Sales-PC was the disconnected agent because it was powered off.
+- My next Wazuh enrolments are HR-PC, Ubuntu and Kali; I have not enrolled them yet.

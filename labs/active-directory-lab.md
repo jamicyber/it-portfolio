@@ -128,3 +128,6 @@ Next I will enrol Audit-PC, then HR-PC, Ubuntu and Kali one by one. I do not cla
 - My first attempt to start the Wazuh service failed with System error 1067. I verified the manager, agent and group in the configuration, and the service then started successfully.
 - On the dashboard at 12:01 a.m. EST on December 31, 2026, I verified Active (4) and Disconnected (1), with Audit-PC Active. Sales-PC was the disconnected agent because it was powered off.
 - My next Wazuh enrolments are HR-PC, Ubuntu and Kali; I have not enrolled them yet.
+
+
+On December 31, 2026, I removed Marry Johnson's temporary Domain Admins membership that I had added for the Audit-PC Wazuh install. I screenshot-verified her Member Of showed only AllStaff and Domain Users, so the temporary admin access is closed. My Wazuh dashboard that afternoon showed Active (3) — abiola-pc, DC1 and Audit-PC — and Disconnected (2) — Sales-PC and my MacBook — because those machines were off.

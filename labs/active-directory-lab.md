@@ -120,3 +120,11 @@ Full step-by-step build notes: [home-lab-build-notes.md](home-lab-build-notes.md
 After a period where all my agents showed disconnected, I restarted my Wazuh VM and changed my MacBook agent's manager address back to 10.0.0.78. The dashboard recovered step by step — Active (2), then Active (3), then Active (4).
 Final dashboard verified December 30, 2026 at 12:01 a.m. EST: Agents (4), Active (4), Disconnected (0) — abiola-pc (ID 001), DC1 (ID 002), Sales-PC (ID 003) and my MacBook (ID 004), all in group default on Wazuh v4.14.11 (screenshot-verified).
 Next I will enrol Audit-PC, then HR-PC, Ubuntu and Kali one by one. I do not claim Wazuh monitoring of those machines yet.
+
+## Wazuh Audit-PC stage — December 30–31, 2026
+
+- On December 30–31, 2026, I enrolled **Audit-PC** as Wazuh agent **ID 005**. I now have 5 agents enrolled, all on v4.14.11 in the default group: abiola-pc, DC1, Sales-PC, MacBook and Audit-PC.
+- I shut Audit-PC down and enabled Adapter 2 NAT.
+- My first attempt to start the Wazuh service failed with System error 1067. I verified the manager, agent and group in the configuration, and the service then started successfully.
+- On the dashboard at 12:01 a.m. EST on December 31, 2026, I verified Active (4) and Disconnected (1), with Audit-PC Active. Sales-PC was the disconnected agent because it was powered off.
+- My next Wazuh enrolments are HR-PC, Ubuntu and Kali; I have not enrolled them yet.

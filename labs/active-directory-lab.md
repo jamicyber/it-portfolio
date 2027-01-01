@@ -131,3 +131,6 @@ Next I will enrol Audit-PC, then HR-PC, Ubuntu and Kali one by one. I do not cla
 
 
 On December 31, 2026, I removed Marry Johnson's temporary Domain Admins membership that I had added for the Audit-PC Wazuh install. I screenshot-verified her Member Of showed only AllStaff and Domain Users, so the temporary admin access is closed. My Wazuh dashboard that afternoon showed Active (3) — abiola-pc, DC1 and Audit-PC — and Disconnected (2) — Sales-PC and my MacBook — because those machines were off.
+
+
+On January 1, 2027, all 5 of my Wazuh agents were Active together for the first time — abiola-pc, DC1, Sales-PC, my MacBook and Audit-PC, Active (5), Disconnected (0), screenshot-verified. Next: HR-PC, Ubuntu and Kali one by one.
